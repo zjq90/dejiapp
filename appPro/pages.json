@@ -167,6 +167,54 @@
         "navigationBarBackgroundColor": "#1989fa",
         "navigationBarTextStyle": "white"
       }
+    },
+    {
+      "path": "pages/groupBuy/groupBuy",
+      "style": {
+        "navigationBarTitleText": "拼团活动",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/groupBuyDetail/groupBuyDetail",
+      "style": {
+        "navigationBarTitleText": "拼团详情",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/myGroupBuy/myGroupBuy",
+      "style": {
+        "navigationBarTitleText": "我的拼团",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/bargain/bargain",
+      "style": {
+        "navigationBarTitleText": "砍价活动",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/bargainDetail/bargainDetail",
+      "style": {
+        "navigationBarTitleText": "砍价详情",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/myBargain/myBargain",
+      "style": {
+        "navigationBarTitleText": "我的砍价",
+        "navigationBarBackgroundColor": "#1989fa",
+        "navigationBarTextStyle": "white"
+      }
     }
   ],
   "globalStyle": {

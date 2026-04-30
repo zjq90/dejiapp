@@ -30,6 +30,56 @@
       </view>
     </view>
 
+    <!-- 限时活动入口 -->
+    <view class="activity-section">
+      <view class="activity-left" @tap="goToGroupBuy">
+        <view class="activity-header">
+          <text class="activity-title">拼团抢购</text>
+          <view class="activity-tag">限时特惠</view>
+        </view>
+        <view class="activity-timer">
+          <text class="timer-label">距结束</text>
+          <view class="timer-numbers">
+            <view class="timer-box">{{ groupBuyTimeLeft.hours }}</view>
+            <text class="timer-colon">:</text>
+            <view class="timer-box">{{ groupBuyTimeLeft.minutes }}</view>
+            <text class="timer-colon">:</text>
+            <view class="timer-box">{{ groupBuyTimeLeft.seconds }}</view>
+          </view>
+        </view>
+        <view class="activity-desc">
+          <text class="desc-text">多人拼团更优惠</text>
+          <text class="desc-arrow">›</text>
+        </view>
+        <view class="activity-badge">
+          <text class="badge-text">热卖</text>
+        </view>
+      </view>
+      <view class="activity-right" @tap="goToBargain">
+        <view class="activity-header">
+          <text class="activity-title bargain-title">好友砍价</text>
+          <view class="activity-tag bargain-tag">免费拿</view>
+        </view>
+        <view class="activity-timer">
+          <text class="timer-label">距结束</text>
+          <view class="timer-numbers">
+            <view class="timer-box bargain-box">{{ bargainTimeLeft.hours }}</view>
+            <text class="timer-colon">:</text>
+            <view class="timer-box bargain-box">{{ bargainTimeLeft.minutes }}</view>
+            <text class="timer-colon">:</text>
+            <view class="timer-box bargain-box">{{ bargainTimeLeft.seconds }}</view>
+          </view>
+        </view>
+        <view class="activity-desc">
+          <text class="desc-text">邀请好友来砍价</text>
+          <text class="desc-arrow">›</text>
+        </view>
+        <view class="activity-badge bargain-badge">
+          <text class="badge-text">新品</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 案例展示标题 -->
     <view class="section-header">
       <text class="section-title">案例展示</text>
@@ -70,11 +120,20 @@ export default {
     return {
       banners: [],
       modules: [],
-      articles: []
+      articles: [],
+      groupBuyTimeLeft: { hours: '23', minutes: '59', seconds: '59' },
+      bargainTimeLeft: { hours: '23', minutes: '59', seconds: '59' },
+      timer: null
     }
   },
   onLoad() {
     this.loadData()
+    this.startTimer()
+  },
+  onUnload() {
+    if (this.timer) {
+      clearInterval(this.timer)
+    }
   },
   methods: {
     loadData() {
@@ -83,10 +142,54 @@ export default {
       this.articles = this.$mockData.articles
     },
     
+    startTimer() {
+      this.updateTime()
+      this.timer = setInterval(() => {
+        this.updateTime()
+      }, 1000)
+    },
+    
+    updateTime() {
+      const now = new Date()
+      const tomorrow = new Date(now)
+      tomorrow.setDate(tomorrow.getDate() + 1)
+      tomorrow.setHours(23, 59, 59, 999)
+      
+      const diff = tomorrow - now
+      const hours = Math.floor(diff / (1000 * 60 * 60))
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000)
+      
+      const format = (num) => num.toString().padStart(2, '0')
+      
+      this.groupBuyTimeLeft = {
+        hours: format(hours),
+        minutes: format(minutes),
+        seconds: format(seconds)
+      }
+      this.bargainTimeLeft = {
+        hours: format(hours),
+        minutes: format(minutes),
+        seconds: format(seconds)
+      }
+    },
+    
     goToModule(item) {
       uni.showToast({
         title: `点击了${item.name}模块`,
         icon: 'none'
+      })
+    },
+    
+    goToGroupBuy() {
+      uni.navigateTo({
+        url: '/pages/groupBuy/groupBuy'
+      })
+    },
+    
+    goToBargain() {
+      uni.navigateTo({
+        url: '/pages/bargain/bargain'
       })
     },
     
@@ -194,6 +297,150 @@ export default {
 .module-desc {
   font-size: 24rpx;
   color: #909399;
+}
+
+/* 限时活动入口样式 */
+.activity-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.activity-left,
+.activity-right {
+  width: calc(50% - 10rpx);
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.activity-left {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.activity-right {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+.activity-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.activity-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #f56c6c;
+  margin-right: 12rpx;
+}
+
+.bargain-title {
+  color: #1989fa;
+}
+
+.activity-tag {
+  background: linear-gradient(135deg, #f56c6c 0%, #ff9c9c 100%);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.bargain-tag {
+  background: linear-gradient(135deg, #1989fa 0%, #67c2ff 100%);
+}
+
+.activity-tag .badge-text,
+.bargain-tag .badge-text {
+  font-size: 18rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.activity-timer {
+  margin-bottom: 12rpx;
+}
+
+.timer-label {
+  font-size: 22rpx;
+  color: #909399;
+  margin-right: 10rpx;
+}
+
+.timer-numbers {
+  display: inline-flex;
+  align-items: center;
+}
+
+.timer-box {
+  background: linear-gradient(135deg, #f56c6c 0%, #e6a23c 100%);
+  min-width: 40rpx;
+  height: 40rpx;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+.bargain-box {
+  background: linear-gradient(135deg, #1989fa 0%, #007aff 100%);
+}
+
+.timer-box text {
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.timer-colon {
+  font-size: 22rpx;
+  color: #f56c6c;
+  margin: 0 4rpx;
+  font-weight: bold;
+}
+
+.activity-desc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desc-text {
+  font-size: 24rpx;
+  color: #606266;
+}
+
+.desc-arrow {
+  font-size: 28rpx;
+  color: #909399;
+}
+
+.activity-badge {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  background: linear-gradient(135deg, #f56c6c 0%, #e6a23c 100%);
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(15deg);
+}
+
+.bargain-badge {
+  background: linear-gradient(135deg, #1989fa 0%, #007aff 100%);
+}
+
+.activity-badge .badge-text {
+  font-size: 18rpx;
+  color: #ffffff;
+  font-weight: bold;
 }
 
 /* 案例展示样式 */

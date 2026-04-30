@@ -472,7 +472,308 @@ Vue.prototype.$mockData = {
     contactPhone: '400-123-4567',
     contactEmail: 'service@health.com',
     officialWebsite: 'www.health.com'
-  }
+  },
+
+  // 拼团商品列表
+  groupBuyProducts: [
+    {
+      id: 1,
+      name: '智能血压计 精准测量 家用必备',
+      image: '/static/images/product1.jpg',
+      price: 199.00,
+      originalPrice: 299.00,
+      groupPrice: 159.00,
+      groupNumber: 3,
+      endTime: '2026-05-05 23:59:59',
+      category: '医疗器械',
+      sales: 2345,
+      stock: 100,
+      specs: [
+        { id: 1, name: '标准版', price: 199.00, groupPrice: 159.00, stock: 50 },
+        { id: 2, name: '豪华版', price: 299.00, groupPrice: 249.00, stock: 30 }
+      ],
+      description: '采用先进的传感技术，测量精准，操作简单，适合家庭使用。大屏显示，数据清晰可见。'
+    },
+    {
+      id: 2,
+      name: '天然维生素C 增强免疫力 100片装',
+      image: '/static/images/product2.jpg',
+      price: 68.00,
+      originalPrice: 98.00,
+      groupPrice: 49.90,
+      groupNumber: 5,
+      endTime: '2026-05-10 23:59:59',
+      category: '保健品',
+      sales: 5678,
+      stock: 500,
+      specs: [
+        { id: 1, name: '100片装', price: 68.00, groupPrice: 49.90, stock: 300 },
+        { id: 2, name: '200片装', price: 128.00, groupPrice: 99.00, stock: 200 }
+      ],
+      description: '精选天然原料，高含量维生素C，每日一片，增强免疫力，呵护健康。'
+    },
+    {
+      id: 3,
+      name: '艾灸盒 随身灸 家用艾灸仪器',
+      image: '/static/images/product4.jpg',
+      price: 89.00,
+      originalPrice: 129.00,
+      groupPrice: 69.00,
+      groupNumber: 2,
+      endTime: '2026-05-08 23:59:59',
+      category: '中医养生',
+      sales: 3456,
+      stock: 200,
+      specs: [
+        { id: 1, name: '单联灸', price: 89.00, groupPrice: 69.00, stock: 100 },
+        { id: 2, name: '四联灸', price: 159.00, groupPrice: 129.00, stock: 60 }
+      ],
+      description: '传统中医养生方式，温经通络，祛湿散寒，适合家庭日常保健。'
+    },
+    {
+      id: 4,
+      name: '成人护理垫 隔尿垫 一次性使用 30片装',
+      image: '/static/images/product3.jpg',
+      price: 79.90,
+      originalPrice: 99.90,
+      groupPrice: 59.90,
+      groupNumber: 4,
+      endTime: '2026-05-06 23:59:59',
+      category: '护理用品',
+      sales: 8901,
+      stock: 1000,
+      specs: [
+        { id: 1, name: '30片装', price: 79.90, groupPrice: 59.90, stock: 500 }
+      ],
+      description: '高分子吸水材料，快速吸收，保持干爽，适合卧床人士使用。'
+    }
+  ],
+
+  // 拼团活动列表
+  groupBuyActivities: [
+    {
+      id: 1,
+      productId: 1,
+      productName: '智能血压计 精准测量 家用必备',
+      productImage: '/static/images/product1.jpg',
+      groupPrice: 159.00,
+      originalPrice: 299.00,
+      groupNumber: 3,
+      currentNumber: 2,
+      endTime: '2026-05-05 23:59:59',
+      status: 'active',
+      initiator: {
+        id: 101,
+        name: '张小明',
+        avatar: '/static/images/avatar2.jpg'
+      },
+      members: [
+        { id: 101, name: '张小明', avatar: '/static/images/avatar2.jpg', status: 'paid' },
+        { id: 102, name: '李小红', avatar: '/static/images/avatar3.jpg', status: 'paid' }
+      ]
+    },
+    {
+      id: 2,
+      productId: 2,
+      productName: '天然维生素C 增强免疫力 100片装',
+      productImage: '/static/images/product2.jpg',
+      groupPrice: 49.90,
+      originalPrice: 98.00,
+      groupNumber: 5,
+      currentNumber: 3,
+      endTime: '2026-05-10 23:59:59',
+      status: 'active',
+      initiator: {
+        id: 201,
+        name: '王阿姨',
+        avatar: '/static/images/avatar4.jpg'
+      },
+      members: [
+        { id: 201, name: '王阿姨', avatar: '/static/images/avatar4.jpg', status: 'paid' },
+        { id: 202, name: '刘奶奶', avatar: '/static/images/avatar2.jpg', status: 'paid' },
+        { id: 203, name: '陈叔叔', avatar: '/static/images/avatar3.jpg', status: 'paid' }
+      ]
+    },
+    {
+      id: 3,
+      productId: 3,
+      productName: '艾灸盒 随身灸 家用艾灸仪器',
+      productImage: '/static/images/product4.jpg',
+      groupPrice: 69.00,
+      originalPrice: 129.00,
+      groupNumber: 2,
+      currentNumber: 2,
+      endTime: '2026-05-08 23:59:59',
+      status: 'success',
+      initiator: {
+        id: 301,
+        name: '赵大姐',
+        avatar: '/static/images/avatar2.jpg'
+      },
+      members: [
+        { id: 301, name: '赵大姐', avatar: '/static/images/avatar2.jpg', status: 'paid' },
+        { id: 302, name: '周妹妹', avatar: '/static/images/avatar4.jpg', status: 'paid' }
+      ]
+    }
+  ],
+
+  // 我的拼团
+  myGroupBuys: [
+    {
+      id: 1001,
+      productId: 1,
+      productName: '智能血压计 精准测量 家用必备',
+      productImage: '/static/images/product1.jpg',
+      groupPrice: 159.00,
+      groupNumber: 3,
+      currentNumber: 2,
+      endTime: '2026-05-05 23:59:59',
+      status: 'active',
+      isInitiator: true,
+      createTime: '2026-04-29 14:30:00',
+      members: [
+        { id: 1, name: '我', avatar: '/static/images/avatar.jpg', status: 'paid' },
+        { id: 2, name: '好友A', avatar: '/static/images/avatar2.jpg', status: 'paid' }
+      ]
+    },
+    {
+      id: 1002,
+      productId: 3,
+      productName: '艾灸盒 随身灸 家用艾灸仪器',
+      productImage: '/static/images/product4.jpg',
+      groupPrice: 69.00,
+      groupNumber: 2,
+      currentNumber: 2,
+      endTime: '2026-05-08 23:59:59',
+      status: 'success',
+      isInitiator: false,
+      createTime: '2026-04-28 10:20:00',
+      members: [
+        { id: 3, name: '赵大姐', avatar: '/static/images/avatar2.jpg', status: 'paid' },
+        { id: 1, name: '我', avatar: '/static/images/avatar.jpg', status: 'paid' }
+      ]
+    }
+  ],
+
+  // 砍价商品列表
+  bargainProducts: [
+    {
+      id: 1,
+      name: '智能血压计 精准测量 家用必备',
+      image: '/static/images/product1.jpg',
+      price: 199.00,
+      originalPrice: 299.00,
+      bargainPrice: 99.00,
+      minPrice: 99.00,
+      endTime: '2026-05-05 23:59:59',
+      category: '医疗器械',
+      sales: 2345,
+      stock: 50,
+      specs: [
+        { id: 1, name: '标准版', price: 199.00, minPrice: 99.00, stock: 30 },
+        { id: 2, name: '豪华版', price: 299.00, minPrice: 149.00, stock: 20 }
+      ],
+      description: '采用先进的传感技术，测量精准，操作简单，适合家庭使用。大屏显示，数据清晰可见。',
+      bargainRule: {
+        maxBargainTimes: 10,
+        minBargainValue: 5,
+        maxBargainValue: 30,
+        successRate: 0.6,
+        helperSuccessRateBonus: 0.08
+      }
+    },
+    {
+      id: 2,
+      name: '天然维生素C 增强免疫力 100片装',
+      image: '/static/images/product2.jpg',
+      price: 68.00,
+      originalPrice: 98.00,
+      bargainPrice: 29.90,
+      minPrice: 29.90,
+      endTime: '2026-05-10 23:59:59',
+      category: '保健品',
+      sales: 5678,
+      stock: 200,
+      specs: [
+        { id: 1, name: '100片装', price: 68.00, minPrice: 29.90, stock: 150 },
+        { id: 2, name: '200片装', price: 128.00, minPrice: 59.90, stock: 50 }
+      ],
+      description: '精选天然原料，高含量维生素C，每日一片，增强免疫力，呵护健康。',
+      bargainRule: {
+        maxBargainTimes: 8,
+        minBargainValue: 3,
+        maxBargainValue: 15,
+        successRate: 0.5,
+        helperSuccessRateBonus: 0.1
+      }
+    },
+    {
+      id: 3,
+      name: '艾灸盒 随身灸 家用艾灸仪器',
+      image: '/static/images/product4.jpg',
+      price: 89.00,
+      originalPrice: 129.00,
+      bargainPrice: 39.00,
+      minPrice: 39.00,
+      endTime: '2026-05-08 23:59:59',
+      category: '中医养生',
+      sales: 3456,
+      stock: 100,
+      specs: [
+        { id: 1, name: '单联灸', price: 89.00, minPrice: 39.00, stock: 60 },
+        { id: 2, name: '四联灸', price: 159.00, minPrice: 79.00, stock: 40 }
+      ],
+      description: '传统中医养生方式，温经通络，祛湿散寒，适合家庭日常保健。',
+      bargainRule: {
+        maxBargainTimes: 6,
+        minBargainValue: 5,
+        maxBargainValue: 20,
+        successRate: 0.45,
+        helperSuccessRateBonus: 0.12
+      }
+    }
+  ],
+
+  // 我的砍价
+  myBargains: [
+    {
+      id: 2001,
+      productId: 1,
+      productName: '智能血压计 精准测量 家用必备',
+      productImage: '/static/images/product1.jpg',
+      originalPrice: 199.00,
+      currentPrice: 129.00,
+      minPrice: 99.00,
+      endTime: '2026-05-05 23:59:59',
+      status: 'active',
+      createTime: '2026-04-29 14:30:00',
+      bargainRecords: [
+        { id: 1, helperName: '我', helperAvatar: '/static/images/avatar.jpg', bargainValue: 20, time: '2026-04-29 14:30:00' },
+        { id: 2, helperName: '好友A', helperAvatar: '/static/images/avatar2.jpg', bargainValue: 15, time: '2026-04-29 15:20:00' },
+        { id: 3, helperName: '好友B', helperAvatar: '/static/images/avatar3.jpg', bargainValue: 25, time: '2026-04-29 16:10:00' }
+      ],
+      helperCount: 3
+    },
+    {
+      id: 2002,
+      productId: 2,
+      productName: '天然维生素C 增强免疫力 100片装',
+      productImage: '/static/images/product2.jpg',
+      originalPrice: 68.00,
+      currentPrice: 29.90,
+      minPrice: 29.90,
+      endTime: '2026-05-10 23:59:59',
+      status: 'success',
+      createTime: '2026-04-25 10:20:00',
+      bargainRecords: [
+        { id: 1, helperName: '我', helperAvatar: '/static/images/avatar.jpg', bargainValue: 10, time: '2026-04-25 10:20:00' },
+        { id: 2, helperName: '王阿姨', helperAvatar: '/static/images/avatar4.jpg', bargainValue: 8, time: '2026-04-25 11:00:00' },
+        { id: 3, helperName: '李叔叔', helperAvatar: '/static/images/avatar2.jpg', bargainValue: 12, time: '2026-04-25 14:30:00' },
+        { id: 4, helperName: '张姐姐', helperAvatar: '/static/images/avatar3.jpg', bargainValue: 8.1, time: '2026-04-26 09:15:00' }
+      ],
+      helperCount: 4
+    }
+  ]
 }
 
 // 全局工具方法
